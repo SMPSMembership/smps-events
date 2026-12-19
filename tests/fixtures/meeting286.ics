@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+PRODID:-//104.16.253.80//NONSGML iCalcreator 2.6//
+VERSION:2.0
+BEGIN:VTIMEZONE
+TZID:UTC
+LAST-MODIFIED:20040110T032845Z
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:x@y
+DTSTAMP:20261219T165412Z
+DESCRIPTION:Join us for an evening honoring the outstanding members\, excep
+ tional firms\, and award-winning projects that make our organization speci
+ al\, as we celebrate our accomplishments and kick off our 45th year togeth
+ er!\n\nCity Winery\n990 Filbert Street\nPhiladelphia\, PA 19107
+DTSTART;TZID=UTC:20270127T223000
+DURATION:PT3H0M0S
+LOCATION:City Winery
+SUMMARY:Awards Reception
+END:VEVENT
+END:VCALENDAR

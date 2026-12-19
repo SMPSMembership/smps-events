@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>	<rss version="2.0">
+	  <channel>
+		<title><![CDATA[SMPS San Antonio Chapter Events]]></title>
+		<link>https://sanantoniosmps.org/</link>
+			<item>
+			  <title><![CDATA[February Market Luncheon]]></title>
+			 <description><![CDATA[Join us for the February Market Luncheon!]]></description>
+			  <link>https://sanantoniosmps.org/meetinginfo.php?id=275</link>
+			  <pubDate>Tue, 09 Feb 2027 11:30:00 -0500</pubDate>
+			</item>
+			<item>
+			  <title><![CDATA[April Market Luncheon]]></title>
+			 <description><![CDATA[Join us for the April Market Luncheon!]]></description>
+			  <link>https://sanantoniosmps.org/meetinginfo.php?id=276</link>
+			  <pubDate>Tue, 06 Apr 2027 11:30:00 -0400</pubDate>
+			</item>
+			<item>
+			  <title><![CDATA[June Market Luncheon]]></title>
+			 <description><![CDATA[Join us for the June Market Luncheon!]]></description>
+			  <link>https://sanantoniosmps.org/meetinginfo.php?id=277</link>
+			  <pubDate>Tue, 08 Jun 2027 11:30:00 -0400</pubDate>
+			</item>
+		  </channel>
+</rss>

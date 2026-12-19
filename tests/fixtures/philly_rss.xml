@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>	<rss version="2.0">
+	  <channel>
+		<title><![CDATA[SMPS Philadelphia Events]]></title>
+		<link>https://smpsphiladelphia.org/</link>
+		<description><![CDATA[]]></description>
+			<item>
+			  <title><![CDATA[MEMBERS ONLY Tech Tuesday - Take the Time Out of Timesheets]]></title>
+			 <description><![CDATA[What if your timesheet practically completed itself? Meet Timely, an automated time-tracking tool.]]></description>
+			  <link>https://smpsphiladelphia.org/meetinginfo.php?id=280</link>
+			  <pubDate>Tue, 12 Jan 2027 12:00:00 -0500</pubDate>
+			  <guid>https://smpsphiladelphia.org/meetinginfo.php?id=280</guid>
+			</item>
+			<item>
+			  <title><![CDATA[Awards Reception ]]></title>
+			 <description><![CDATA[Join us for an evening honoring the outstanding members, exceptional firms, and award-winning projects that make our organization special.]]></description>
+			  <link>https://smpsphiladelphia.org/meetinginfo.php?id=286</link>
+			  <pubDate>Wed, 27 Jan 2027 17:30:00 -0500</pubDate>
+			  <guid>https://smpsphiladelphia.org/meetinginfo.php?id=286</guid>
+			</item>
+			<item>
+			  <title><![CDATA[Old Event]]></title>
+			 <description><![CDATA[Already happened.]]></description>
+			  <link>https://smpsphiladelphia.org/meetinginfo.php?id=100</link>
+			  <pubDate>Wed, 02 Dec 2026 12:00:00 -0500</pubDate>
+			  <guid>https://smpsphiladelphia.org/meetinginfo.php?id=100</guid>
+			</item>
+		  </channel>
+</rss>
