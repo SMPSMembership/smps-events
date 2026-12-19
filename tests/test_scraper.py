@@ -47,9 +47,9 @@ AUSTIN = {"chapter": "SMPS Austin", "state": "Texas", "region": "Southwest",
 
 def test_philadelphia_feed_plus_calendar():
     s = FakeSession({
-        "https://smpsphiladelphia.starchapter.com/rss.php?type=events": "philly_rss.xml",
-        "https://smpsphiladelphia.starchapter.com/vcs/meeting286.ics": "meeting286.ics",
-        "https://smpsphiladelphia.starchapter.com/vcs/meeting280.ics": "meeting280.ics",
+        "https://smpsphiladelphia.org/rss_events.php": "philly_rss.xml",
+        "https://smpsphiladelphia.org/vcs/meeting286.ics": "meeting286.ics",
+        "https://smpsphiladelphia.org/vcs/meeting280.ics": "meeting280.ics",
     })
     events, info = se.starchapter_events(s, PHILLY)
     by_title = {e["title"]: e for e in events}
@@ -70,7 +70,7 @@ def test_philadelphia_feed_plus_calendar():
 
 def test_austin_central_time_and_fallback():
     s = FakeSession({
-        "https://smpsaustin.starchapter.com/rss.php?type=events": "austin_rss.xml",
+        "https://smpsaustin.starchapter.com/rss_events.php": "austin_rss.xml",
         "https://smpsaustin.starchapter.com/vcs/meeting366.ics": "meeting366.ics",
         "https://smpsaustin.starchapter.com/vcs/meeting371.ics": "meeting371.ics",
         # meeting369.ics deliberately missing -> falls back to the feed's date/time
@@ -94,7 +94,7 @@ def test_san_antonio_daylight_saving_and_folded_lines():
     sa = dict(AUSTIN, chapter="SMPS San Antonio",
               url="https://sanantoniosmps.starchapter.com/meetinginfo.php?cat=ALL")
     s = FakeSession({
-        "https://sanantoniosmps.starchapter.com/rss.php?type=events": "sa_rss.xml",
+        "https://sanantoniosmps.starchapter.com/rss_events.php": "sa_rss.xml",
         "https://sanantoniosmps.starchapter.com/vcs/meeting275.ics": "meeting275.ics",
         "https://sanantoniosmps.starchapter.com/vcs/meeting276.ics": "meeting276.ics",
     })
@@ -108,9 +108,9 @@ def test_san_antonio_daylight_saving_and_folded_lines():
 
 
 def test_empty_feed_is_success_with_zero_events():
-    la = dict(PHILLY, chapter="SMPS Los Angeles", timezone="America/Los_Angeles",
+    la = dict(PHILLY, chapter="SMPS Los Angeles", timezone="America/Los_Angeles", website="https://smps-la.org/",
               url="https://smpsla.starchapter.com/meetinginfo.php?cat=ALL")
-    s = FakeSession({"https://smpsla.starchapter.com/rss.php?type=events": "empty_rss.xml"})
+    s = FakeSession({"https://smps-la.org/rss_events.php": "empty_rss.xml"})
     events, _ = se.starchapter_events(s, la)
     assert events == []
 
@@ -130,8 +130,8 @@ def test_regional_conference_multi_day():
            "region": "Pacific", "timezone": "America/Los_Angeles", "source": "starchapter",
            "website": "https://smps-prc.org/", "url": "https://smps-prc.starchapter.com/meetinginfo.php?cat=ALL"}
     s = FakeSession({
-        "https://smps-prc.starchapter.com/rss.php?type=events": "prc_rss.xml",
-        "https://smps-prc.starchapter.com/vcs/meeting45.ics": "meeting45.ics",
+        "https://smps-prc.org/rss_events.php": "prc_rss.xml",
+        "https://smps-prc.org/vcs/meeting45.ics": "meeting45.ics",
     })
     (conf,), _ = se.starchapter_events(s, prc)
     assert conf["time"] == "Mar 15, 3:00 PM PDT to Mar 17, 5:30 PM PDT"
@@ -167,6 +167,24 @@ def test_chapter_copies_of_conferences_are_dropped():
     assert "NERC 2027" not in titles
     assert "April Programs Luncheon" in titles
     assert "SMPS Northeast Regional Conference (NERC) 2027" in titles
+
+
+def test_blocked_chapters_stop_the_run_early(tmp_path, monkeypatch):
+    class Blocked:
+        status_code, text = 403, "blocked"
+    calls = []
+    monkeypatch.setattr(se.requests.Session, "get", lambda self, url, timeout=None: calls.append(url) or Blocked())
+    monkeypatch.setattr(se, "CHAPTER_DELAY", (0, 0))
+    for name in ("EVENTS_FILE", "STATUS_FILE", "DIRECTORY_FILE", "FEATURED_FILE"):
+        monkeypatch.setattr(se, name, tmp_path / (name.lower() + ".json"))
+    (tmp_path / "events_file.json").write_text(json.dumps([
+        {"chapter": "SMPS Austin", "category": "Chapter", "title": "Saved", "sort_date": "2099-01-01"}]))
+    se.main()
+    status = json.loads((tmp_path / "status_file.json").read_text())
+    assert len(calls) == se.MAX_CONSECUTIVE_BLOCKED            # no retries on 403, then stop
+    assert sum(c["status"] == "skipped" for c in status["chapters"]) == 64 - se.MAX_CONSECUTIVE_BLOCKED
+    saved = json.loads((tmp_path / "events_file.json").read_text())
+    assert any(e["title"] == "Saved" for e in saved)            # saved events kept
 
 
 def test_chapters_file_is_valid():
