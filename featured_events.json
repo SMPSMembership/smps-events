@@ -1,0 +1,127 @@
+{
+  "_instructions": "Hand-maintained list of SMPS national events and regional conferences, shown in the 'Conferences across One SMPS' strip at the top of the page. Use start_date/end_date (YYYY-MM-DD) once dates are set, or dates_text while they're pending. Entries whose end date has passed are hidden automatically. Set in_list to true to also add the event to the main event list; leave it false for conferences whose StarChapter feed already lists them (Pacific, Southeast, Southern, Heartland, Southwest). Regional conference dates and locations follow https://smps.org/regional-conferences/ (last synced December 19, 2026); each card links to the conference's own website.",
+  "events": [
+    {
+      "title": "Amplify A|E|C 2027",
+      "category": "SMPS National",
+      "organizer": "SMPS",
+      "start_date": "2027-07-14",
+      "end_date": "2027-07-16",
+      "location": "Hyatt Regency Chicago, Chicago, IL",
+      "description": "SMPS's national conference for AEC marketers, business developers, and firm leaders.",
+      "url": "https://amplifyaec.org/",
+      "register_url": "https://amplifyaec.org/registration/",
+      "in_list": true
+    },
+    {
+      "title": "The Pinnacle Experience at Amplify A|E|C",
+      "category": "SMPS National",
+      "organizer": "SMPS",
+      "start_date": "2027-07-13",
+      "end_date": "2027-07-16",
+      "location": "Hyatt Regency Chicago, Chicago, IL",
+      "description": "SMPS's signature program for senior-level AEC marketing and business development leaders, held alongside Amplify A|E|C.",
+      "url": "https://amplifyaec.org/pinnacle/",
+      "register_url": "https://amplifyaec.org/registration/",
+      "in_list": true
+    },
+    {
+      "title": "AEC.AI Summit",
+      "category": "SMPS National",
+      "organizer": "SMPS",
+      "dates_text": "2027 dates coming soon",
+      "description": "A hands-on, in-person experience focused on practical, responsible AI across architecture, engineering, and construction.",
+      "url": "https://aecaisummit.org/"
+    },
+    {
+      "title": "CX Immersion Workshop",
+      "category": "SMPS National",
+      "organizer": "SMPS + ClearlyRated",
+      "dates_text": "2027 dates coming soon",
+      "description": "A one-day bootcamp for building a client experience strategy, grounded in SMPS Foundation research.",
+      "url": "https://smps.org/cx-immersion/"
+    },
+    {
+      "title": "SMPS Southern Regional Conference (SRC) 2027",
+      "category": "Regional Conference",
+      "organizer": "SMPS SRC",
+      "region": "Southern",
+      "start_date": "2027-02-10",
+      "end_date": "2027-02-12",
+      "location": "Omni Fort Worth, Fort Worth, TX",
+      "description": "STEER YOUR BRAND.",
+      "url": "https://smps-src.org/",
+      "register_url": "https://smps-src.org/meetinginfo.php?id=35",
+      "in_list": false
+    },
+    {
+      "title": "SMPS Pacific Regional Conference (PRC) 2027",
+      "category": "Regional Conference",
+      "organizer": "SMPS PRC",
+      "region": "Pacific",
+      "start_date": "2027-03-15",
+      "end_date": "2027-03-17",
+      "location": "Hyatt Regency Irvine, Orange County, CA",
+      "status": "Sold out - waitlist open",
+      "description": "SMPS's largest regional conference, hosted by SMPS Orange County.",
+      "url": "https://smps-prc.org/",
+      "register_url": "https://smps-prc.org/meetinginfo.php?id=45",
+      "in_list": false
+    },
+    {
+      "title": "SMPS Southeast Regional Conference (SERC) 2027",
+      "category": "Regional Conference",
+      "organizer": "SMPS SERC",
+      "region": "Southeast",
+      "start_date": "2027-03-22",
+      "end_date": "2027-03-24",
+      "location": "Ponte Vedra, FL",
+      "description": "MAKE WAVES: New Ideas. New Influence. New Outcomes.",
+      "url": "https://smps-serc.org/",
+      "register_url": "https://smps-serc.org/meetinginfo.php?id=51",
+      "in_list": false
+    },
+    {
+      "title": "SMPS Northeast Regional Conference (NERC) 2027",
+      "category": "Regional Conference",
+      "organizer": "SMPS NERC",
+      "region": "Northeast",
+      "start_date": "2027-04-07",
+      "end_date": "2027-04-09",
+      "location": "The Westin Portland Harborview, Portland, ME",
+      "status": "Registration full - waitlist open",
+      "description": "ROOTED & RISING.",
+      "url": "https://www.smpsnerc.com/",
+      "register_url": "https://www.smpsnerc.com/register",
+      "in_list": true
+    },
+    {
+      "title": "SMPS Southwest Regional Conference (SWRC) 2028",
+      "category": "Regional Conference",
+      "organizer": "SMPS SWRC",
+      "region": "Southwest",
+      "dates_text": "2028 - dates TBD",
+      "location": "Scottsdale, AZ",
+      "url": "https://smpsswrc.com/"
+    },
+    {
+      "title": "SMPS Missouri Valley Regional Conference (MVRC) 2028",
+      "category": "Regional Conference",
+      "organizer": "SMPS MVRC",
+      "region": "Missouri Valley",
+      "dates_text": "2028 - dates TBD",
+      "location": "Location TBD",
+      "description": "Hosted by SMPS Kansas City, Nebraska, Ozarks, St. Louis, and Wichita.",
+      "url": "https://smpsmvrc.com/"
+    },
+    {
+      "title": "SMPS Heartland Regional Conference (HRC) 2028",
+      "category": "Regional Conference",
+      "organizer": "SMPS HRC",
+      "region": "Heartland",
+      "dates_text": "2028 - dates TBD",
+      "location": "Cleveland, OH",
+      "url": "https://smpsheartland.org/"
+    }
+  ]
+}

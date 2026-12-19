@@ -1,0 +1,642 @@
+[
+  {
+    "chapter": "SMPS Alabama",
+    "category": "Chapter",
+    "state": "Alabama",
+    "region": "Southeast",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpsalabama.org/",
+    "url": "https://smpsalabama.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Alaska",
+    "category": "Chapter",
+    "state": "Alaska",
+    "region": "Pacific",
+    "timezone": "America/Anchorage",
+    "source": "starchapter",
+    "website": "https://smpsalaska.org/",
+    "url": "https://smpsalaska.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Arizona",
+    "category": "Chapter",
+    "state": "Arizona",
+    "region": "Southwest",
+    "timezone": "America/Phoenix",
+    "source": "starchapter",
+    "website": "https://smpsarizona.org/",
+    "url": "https://smpsarizona.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Ozarks",
+    "category": "Chapter",
+    "state": "Arkansas, Missouri",
+    "region": "Missouri Valley",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpsozarks.org/",
+    "url": "https://smpsozarks.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Inland Empire",
+    "category": "Chapter",
+    "state": "California",
+    "region": "Pacific",
+    "timezone": "America/Los_Angeles",
+    "source": "starchapter",
+    "website": "https://smpsie.org/",
+    "url": "https://smpsie.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Los Angeles",
+    "category": "Chapter",
+    "state": "California",
+    "region": "Pacific",
+    "timezone": "America/Los_Angeles",
+    "source": "starchapter",
+    "website": "https://smps-la.org/",
+    "url": "https://smpsla.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Orange County",
+    "category": "Chapter",
+    "state": "California",
+    "region": "Pacific",
+    "timezone": "America/Los_Angeles",
+    "source": "starchapter",
+    "website": "https://smps-oc.org/",
+    "url": "https://smpsoc.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Sacramento",
+    "category": "Chapter",
+    "state": "California",
+    "region": "Pacific",
+    "timezone": "America/Los_Angeles",
+    "source": "starchapter",
+    "website": "https://smps-sac.org/",
+    "url": "https://smpssac.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS San Diego",
+    "category": "Chapter",
+    "state": "California",
+    "region": "Pacific",
+    "timezone": "America/Los_Angeles",
+    "source": "starchapter",
+    "website": "https://smpssd.org/",
+    "url": "https://smpssd.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS San Francisco",
+    "category": "Chapter",
+    "state": "California",
+    "region": "Pacific",
+    "timezone": "America/Los_Angeles",
+    "source": "starchapter",
+    "website": "https://smpssf.org/",
+    "url": "https://smpssf.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Colorado",
+    "category": "Chapter",
+    "state": "Colorado",
+    "region": "Southwest",
+    "timezone": "America/Denver",
+    "source": "memberclicks",
+    "website": "https://www.smpscolorado.org/",
+    "url": "https://smpsc.memberclicks.net/index.php?option=com_jevents"
+  },
+  {
+    "chapter": "SMPS Connecticut",
+    "category": "Chapter",
+    "state": "Connecticut",
+    "region": "Northeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpsct.org/",
+    "url": "https://smpsct.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Washington, DC",
+    "category": "Chapter",
+    "state": "District of Columbia, Maryland, Virginia",
+    "region": "Northeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpsdc.org/",
+    "url": "https://smpsdc.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Central Florida",
+    "category": "Chapter",
+    "state": "Florida",
+    "region": "Southeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpscentralflorida.org/",
+    "url": "https://smpscentralflorida.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS North Florida",
+    "category": "Chapter",
+    "state": "Florida",
+    "region": "Southeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpsnorthflorida.org/",
+    "url": "https://smpsnorthflorida.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS South Florida",
+    "category": "Chapter",
+    "state": "Florida",
+    "region": "Southeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpssouthflorida.com/",
+    "url": "https://smpssouthflorida.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Tampa Bay",
+    "category": "Chapter",
+    "state": "Florida",
+    "region": "Southeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpstampabay.com/",
+    "url": "https://smpstampabay.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Atlanta",
+    "category": "Chapter",
+    "state": "Georgia",
+    "region": "Southeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpsatl.org/",
+    "url": "https://smpsatl.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Hawaii",
+    "category": "Chapter",
+    "state": "Hawaii",
+    "region": "Pacific",
+    "timezone": "Pacific/Honolulu",
+    "source": "starchapter",
+    "website": "https://smpshawaii.org/",
+    "url": "https://smpshawaii.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Idaho",
+    "category": "Chapter",
+    "state": "Idaho",
+    "region": "Pacific",
+    "timezone": "America/Boise",
+    "source": "starchapter",
+    "website": "https://smpsidaho.org/",
+    "url": "https://smpsidaho.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Chicago",
+    "category": "Chapter",
+    "state": "Illinois",
+    "region": "Heartland",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpschicago.org/",
+    "url": "https://smpschi.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Indiana",
+    "category": "Chapter",
+    "state": "Indiana",
+    "region": "Heartland",
+    "timezone": "America/Indiana/Indianapolis",
+    "source": "starchapter",
+    "website": "https://smpsindiana.org/",
+    "url": "https://smpsindiana.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Wichita",
+    "category": "Chapter",
+    "state": "Kansas",
+    "region": "Missouri Valley",
+    "timezone": "America/Chicago",
+    "source": "wordpress",
+    "website": "https://www.smpswichita.org/",
+    "url": "https://www.smpswichita.org/upcoming-events/"
+  },
+  {
+    "chapter": "SMPS Kentucky",
+    "category": "Chapter",
+    "state": "Kentucky",
+    "region": "Heartland",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpskentucky.org/",
+    "url": "https://smpskentucky.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Southeast Louisiana",
+    "category": "Chapter",
+    "state": "Louisiana",
+    "region": "Southern",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpssela.com/",
+    "url": "https://smpssela.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Northern New England",
+    "category": "Chapter",
+    "state": "Maine",
+    "region": "Northeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpsnne.org/",
+    "url": "https://smpsnne.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Maryland",
+    "category": "Chapter",
+    "state": "Maryland",
+    "region": "Northeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smps-maryland.org/",
+    "url": "https://smpsmaryland.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Boston",
+    "category": "Chapter",
+    "state": "Massachusetts",
+    "region": "Northeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpsboston.org/",
+    "url": "https://smpsboston.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Southeast Michigan",
+    "category": "Chapter",
+    "state": "Michigan",
+    "region": "Heartland",
+    "timezone": "America/Detroit",
+    "source": "starchapter",
+    "website": "https://smps-southeastmichigan.org/",
+    "url": "https://smpssoutheastmi.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS West Michigan",
+    "category": "Chapter",
+    "state": "Michigan",
+    "region": "Heartland",
+    "timezone": "America/Detroit",
+    "source": "starchapter",
+    "website": "https://smpswm.org/",
+    "url": "https://smpswm.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Twin Cities",
+    "category": "Chapter",
+    "state": "Minnesota",
+    "region": "Heartland",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smps-tc.org/",
+    "url": "https://smpstc.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Kansas City",
+    "category": "Chapter",
+    "state": "Missouri",
+    "region": "Missouri Valley",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpskc.org/",
+    "url": "https://smpskc.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS St. Louis",
+    "category": "Chapter",
+    "state": "Missouri",
+    "region": "Missouri Valley",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smps-stl.org/",
+    "url": "https://smpsstlouis.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Nebraska",
+    "category": "Chapter",
+    "state": "Nebraska",
+    "region": "Missouri Valley",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpsnebraska.org/",
+    "url": "https://smpsnebraska.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS New Mexico",
+    "category": "Chapter",
+    "state": "New Mexico",
+    "region": "Southwest",
+    "timezone": "America/Denver",
+    "source": "starchapter",
+    "website": "https://smpsnewmexico.org/",
+    "url": "https://smpsnewmexico.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Las Vegas",
+    "category": "Chapter",
+    "state": "Nevada",
+    "region": "Pacific",
+    "timezone": "America/Los_Angeles",
+    "source": "starchapter",
+    "website": "https://smpslasvegas.com/",
+    "url": "https://smpslasvegas.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS New York",
+    "category": "Chapter",
+    "state": "New York",
+    "region": "Northeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpsny.org/",
+    "url": "https://smpsny.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Upstate New York",
+    "category": "Chapter",
+    "state": "New York",
+    "region": "Northeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpsupstateny.org/",
+    "url": "https://smpsupstateny.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Charlotte",
+    "category": "Chapter",
+    "state": "North Carolina",
+    "region": "Southeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpscharlotte.org/",
+    "url": "https://smpscharlotte.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Research Triangle",
+    "category": "Chapter",
+    "state": "North Carolina",
+    "region": "Southeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpstriangle.org/",
+    "url": "https://smpstriangle.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Columbus",
+    "category": "Chapter",
+    "state": "Ohio",
+    "region": "Heartland",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpscolumbus.org/",
+    "url": "https://smpscolumbus.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Greater Cincinnati",
+    "category": "Chapter",
+    "state": "Ohio",
+    "region": "Heartland",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://greatercincinnatismps.org/",
+    "url": "https://greatercincinnatismps.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Northeast Ohio",
+    "category": "Chapter",
+    "state": "Ohio",
+    "region": "Heartland",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpsneo.org/",
+    "url": "https://smpsneo.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Oklahoma",
+    "category": "Chapter",
+    "state": "Oklahoma",
+    "region": "Southern",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpsoklahoma.org/",
+    "url": "https://smpsoklahoma.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Oregon",
+    "category": "Chapter",
+    "state": "Oregon",
+    "region": "Pacific",
+    "timezone": "America/Los_Angeles",
+    "source": "starchapter",
+    "website": "https://smpsoregon.org/",
+    "url": "https://smpsoregon.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Central Pennsylvania",
+    "category": "Chapter",
+    "state": "Pennsylvania",
+    "region": "Northeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpscentralpa.org/",
+    "url": "https://smpscentralpa.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Philadelphia",
+    "category": "Chapter",
+    "state": "Pennsylvania",
+    "region": "Northeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpsphiladelphia.org/",
+    "url": "https://smpsphiladelphia.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Pittsburgh",
+    "category": "Chapter",
+    "state": "Pennsylvania",
+    "region": "Northeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpspittsburgh.org/",
+    "url": "https://smpspittsburgh.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Palmetto",
+    "category": "Chapter",
+    "state": "South Carolina",
+    "region": "Southeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpspalmetto.org/",
+    "url": "https://smpspalmetto.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Nashville",
+    "category": "Chapter",
+    "state": "Tennessee",
+    "region": "Southeast",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpsnashville.org/",
+    "url": "https://smpsnashville.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Austin",
+    "category": "Chapter",
+    "state": "Texas",
+    "region": "Southern",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpsaustin.org/",
+    "url": "https://smpsaustin.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Houston",
+    "category": "Chapter",
+    "state": "Texas",
+    "region": "Southern",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpshouston.org/",
+    "url": "https://smpshouston.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS North Texas",
+    "category": "Chapter",
+    "state": "Texas",
+    "region": "Southern",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpsntx.org/",
+    "url": "https://smpsntx.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS San Antonio",
+    "category": "Chapter",
+    "state": "Texas",
+    "region": "Southern",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://sanantoniosmps.org/",
+    "url": "https://sanantoniosmps.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Utah",
+    "category": "Chapter",
+    "state": "Utah",
+    "region": "Southwest",
+    "timezone": "America/Denver",
+    "source": "starchapter",
+    "website": "https://smpsutah.org/",
+    "url": "https://smpsutah.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Virginia",
+    "category": "Chapter",
+    "state": "Virginia",
+    "region": "Southeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smpsva.org/",
+    "url": "https://smpsva.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Wisconsin",
+    "category": "Chapter",
+    "state": "Wisconsin",
+    "region": "Heartland",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpswisconsin.org/",
+    "url": "https://smpswisconsin.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Seattle",
+    "category": "Chapter",
+    "state": "Washington",
+    "region": "Pacific",
+    "timezone": "America/Los_Angeles",
+    "source": "starchapter",
+    "website": "https://smpsseattle.org/",
+    "url": "https://smpsseattle.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Ontario",
+    "category": "Chapter",
+    "state": "Ontario",
+    "region": "Northeast",
+    "timezone": "America/Toronto",
+    "source": "starchapter",
+    "website": "https://smpsontario.com/",
+    "url": "https://smpsontario.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Heartland Regional Conference",
+    "category": "Regional Conference",
+    "state": "",
+    "region": "Heartland",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smpsheartland.org/",
+    "url": "https://smpsheartland.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Pacific Regional Conference",
+    "category": "Regional Conference",
+    "state": "",
+    "region": "Pacific",
+    "timezone": "America/Los_Angeles",
+    "source": "starchapter",
+    "website": "https://smps-prc.org/",
+    "url": "https://smps-prc.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Southeast Regional Conference",
+    "category": "Regional Conference",
+    "state": "",
+    "region": "Southeast",
+    "timezone": "America/New_York",
+    "source": "starchapter",
+    "website": "https://smps-serc.org/",
+    "url": "https://smpsserc.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Southern Regional Conference",
+    "category": "Regional Conference",
+    "state": "",
+    "region": "Southern",
+    "timezone": "America/Chicago",
+    "source": "starchapter",
+    "website": "https://smps-src.org/",
+    "url": "https://smpssrc.starchapter.com/meetinginfo.php?cat=ALL"
+  },
+  {
+    "chapter": "SMPS Southwest Regional Conference",
+    "category": "Regional Conference",
+    "state": "",
+    "region": "Southwest",
+    "timezone": "America/Phoenix",
+    "source": "starchapter",
+    "website": "https://smpsswrc.com/",
+    "url": "https://smpsswrc.starchapter.com/meetinginfo.php?cat=ALL"
+  }
+]
