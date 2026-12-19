@@ -5,10 +5,10 @@ Builds docs/events.json (read by docs/index.html) from every chapter in chapters
 
 How each chapter is read
 ------------------------
-StarChapter chapters (57 of 59):
-  1. The chapter's events RSS feed:  https://<chapter>.starchapter.com/rss.php?type=events
+StarChapter chapters (57 of 59), read from each chapter's own domain (per StarChapter, Dec 2026):
+  1. The chapter's events RSS feed:  https://<chapter domain>/rss_events.php
      -> which upcoming events exist (title, short description, link, event id).
-  2. Each event's calendar file:      https://<chapter>.starchapter.com/vcs/meeting<ID>.ics
+  2. Each event's calendar file:      https://<chapter domain>/vcs/meeting<ID>.ics
      -> true start time, length (end time), venue and address.
   If a calendar file can't be read, the feed's own date/time is used instead.
 
@@ -61,6 +61,9 @@ CHAPTER_DELAY = (float(os.getenv("SCRAPE_DELAY_MIN_SECONDS", "4")),
                  float(os.getenv("SCRAPE_DELAY_MAX_SECONDS", "8")))
 ICS_DELAY = float(os.getenv("SCRAPE_ICS_DELAY_SECONDS", "2"))
 ONLY_CHAPTER = os.getenv("SCRAPE_ONLY_CHAPTER", "").strip().lower()  # e.g. "SMPS Austin" for a test run
+# Stop early if this many chapters in a row are blocked: the site is refusing this server, and
+# waiting on the rest would only burn the run's time. Saved events are kept either way.
+MAX_CONSECUTIVE_BLOCKED = int(os.getenv("SCRAPE_MAX_CONSECUTIVE_BLOCKED", "6"))
 
 VIRTUAL_PATTERN = re.compile(
     r"\b(virtual|online|webinar|zoom|remote|microsoft\s+teams|ms\s+teams)\b", re.IGNORECASE
@@ -107,7 +110,7 @@ def fetch(session: requests.Session, url: str) -> str:
             if r.status_code == 429 or "Too Many Requests" in body[:2000]:
                 last = FetchError("throttled", f"HTTP {r.status_code}: Too Many Requests")
             elif r.status_code == 403 or "Just a moment..." in body[:5000] or "cf-chl" in body[:5000]:
-                last = FetchError("blocked", f"HTTP {r.status_code}: blocked by site protection")
+                raise FetchError("blocked", f"HTTP {r.status_code}: blocked by site protection")  # retrying won't help
             elif r.status_code >= 400:
                 last = FetchError("failed", f"HTTP {r.status_code}")
             else:
@@ -225,8 +228,9 @@ def build_location(venue: str, address: str) -> str:
 
 def starchapter_events(session: requests.Session, chapter: dict) -> tuple[list[dict], dict]:
     tz = ZoneInfo(chapter["timezone"])
-    base = "https://" + urlparse(chapter["url"]).netloc
-    items = parse_rss(fetch(session, f"{base}/rss.php?type=events"))
+    # StarChapter's recommended feed address is on the chapter's own domain (e.g. sanantoniosmps.org).
+    base = "https://" + urlparse(chapter.get("website") or chapter["url"]).netloc
+    items = parse_rss(fetch(session, f"{base}/rss_events.php"))
     events, ics_failures, skipped_past = [], 0, 0
 
     for it in items:
@@ -509,7 +513,13 @@ def main() -> int:
                             "Accept": "application/rss+xml, text/calendar, text/html;q=0.9, */*;q=0.8"})
 
     new_events, refreshed, statuses = [], set(), []
+    blocked_in_a_row = 0
     for idx, chapter in enumerate(chapters):
+        if blocked_in_a_row >= MAX_CONSECUTIVE_BLOCKED:
+            statuses.append({**{k: chapter.get(k, "") for k in ("chapter", "state", "region", "url")},
+                             "status": "skipped", "events_found": 0, "skipped_past_events": 0,
+                             "message": "Not tried: earlier chapters were blocked - kept previously saved events."})
+            continue
         print(f"[{idx + 1}/{len(chapters)}] {chapter['chapter']} ...", end=" ", flush=True)
         reader = READERS.get(chapter.get("source", "starchapter"), starchapter_events)
         entry = {k: chapter.get(k, "") for k in ("chapter", "state", "region", "url")}
@@ -518,12 +528,16 @@ def main() -> int:
             new_events.extend(events)
             refreshed.add(chapter["chapter"])
             entry.update(status="success", events_found=len(events), **info)
+            blocked_in_a_row = 0
             print(f"{len(events)} events")
         except (FetchError, ET.ParseError) as e:
             status = e.status if isinstance(e, FetchError) else "failed"
             entry.update(status=status, events_found=0, message=f"{e} - kept previously saved events.",
                          skipped_past_events=0)
+            blocked_in_a_row = blocked_in_a_row + 1 if status in ("blocked", "throttled") else 0
             print(f"{status.upper()}: {e}")
+            if blocked_in_a_row == MAX_CONSECUTIVE_BLOCKED:
+                print(f"Stopping: {MAX_CONSECUTIVE_BLOCKED} chapters in a row were blocked. Saved events are kept.")
         statuses.append(entry)
         if idx < len(chapters) - 1:
             time.sleep(random.uniform(*CHAPTER_DELAY))

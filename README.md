@@ -16,7 +16,7 @@ Originally built by Dylan DeZeeuw; maintained by SMPS HQ.
 
 **Where the data comes from**
 
-- **StarChapter chapters (57):** each chapter's events RSS feed (`/rss.php?type=events`) lists the upcoming events. Each event's calendar file (`/vcs/meeting<ID>.ics`) then adds the exact start and end time, venue and address. Times are shown in the chapter's own time zone.
+- **StarChapter chapters (57):** each chapter's events RSS feed (`https://<chapter domain>/rss_events.php`, the address StarChapter recommends) lists the upcoming events. Each event's calendar file (`/vcs/meeting<ID>.ics`) then adds the exact start and end time, venue and address. Times are shown in the chapter's own time zone.
 - **SMPS Colorado** (MemberClicks) and **SMPS Wichita** (WordPress): their events pages are read as plain HTML.
 - If a chapter can't be read on a given day, its saved upcoming events stay on the site until the next successful read.
 

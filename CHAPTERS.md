@@ -1,6 +1,6 @@
 # Chapter roster and feed check
 
-Checked **December 19, 2026** in a browser, one chapter at a time, against each chapter's StarChapter events feed (`rss.php?type=events`) and one event calendar file (`/vcs/meetingID.ics`). The roster was also compared with smps.org's Find a Chapter page.
+Checked **December 19, 2026** in a browser, one chapter at a time, against each chapter's StarChapter events feed (`rss.php?type=events`, now read as `rss_events.php` on each chapter's own domain per StarChapter) and one event calendar file (`/vcs/meetingID.ics`). The roster was also compared with smps.org's Find a Chapter page.
 
 **Summary**
 - 59 chapters: 57 on StarChapter, plus SMPS Colorado (MemberClicks) and SMPS Wichita (WordPress).
