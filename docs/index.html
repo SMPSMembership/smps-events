@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- Google Analytics: set SMPS's GA4 measurement ID below (blank = analytics off). -->
+  <script>
+    (function () {
+      var GA_MEASUREMENT_ID = "";
+      if (!GA_MEASUREMENT_ID) return;
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_MEASUREMENT_ID;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", GA_MEASUREMENT_ID);
+    })();
+  </script>
+  <title>SMPS Events</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @font-face {
+      font-family: "Gotham Black";
+      src: url("fonts/Gotham-Black.woff2") format("woff2");
+      font-weight: 900;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: "Gilroy Light";
+      src: url("fonts/Gilroy-Light.woff2") format("woff2");
+      font-weight: 300;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: "Gilroy Regular";
+      src: url("fonts/Gilroy-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: "Gilroy Bold";
+      src: url("fonts/Gilroy-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: "Gilroy ExtraBold";
+      src: url("fonts/Gilroy-ExtraBold.woff2") format("woff2");
+      font-weight: 800;
+      font-style: normal;
+    }
+
+    :root {
+      --font-headline: "Gotham Black", Gotham, "Arial Black", sans-serif;
+      --font-label: "Gilroy ExtraBold", "Gilroy Bold", Gilroy, "Arial Black", sans-serif;
+      --font-label-bold: "Gilroy Bold", Gilroy, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-regular: "Gilroy Regular", Gilroy, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-body: "Gilroy Light", Gilroy, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --smps-blue: #55c5e5;
+      --smps-navy: #103d5b;
+      --smps-gold: #f4a71c;
+      --smps-black: #000;
+      --smps-gray: #f5f5f5;
+      --smps-border: #ddd;
+      --smps-text: #252525;
+      --smps-muted: #5f6770;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--smps-text);
+      background: #fff;
+    }
+
+    .site-header {
+      background: var(--smps-blue);
+      padding: 22px 0;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .header-logo-link {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0;
+    }
+
+    .header-logo {
+      display: block;
+      width: 142px;
+      max-width: 32vw;
+      height: auto;
+    }
+
+    .site-title {
+      font-family: var(--font-headline);
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      line-height: 1;
+    }
+
+    .header-feedback-button {
+      font-family: var(--font-regular);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 1px solid #fff;
+      color: var(--smps-black);
+      padding: 9px 16px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-feedback-button:hover {
+      background: var(--smps-black);
+      border-color: var(--smps-black);
+      color: #fff;
+    }
+
+    .page-title {
+      padding: 34px 0 22px;
+      border-bottom: 1px solid #e5e5e5;
+      margin-bottom: 22px;
+    }
+
+    .page-title h1 {
+      font-family: var(--font-headline);
+      font-size: 34px;
+      line-height: 1.2;
+      color: var(--smps-black);
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .page-title p {
+      margin-top: 8px;
+      color: var(--smps-muted);
+      font-size: 16px;
+    }
+
+    .chapter-note {
+      font-size: 14px;
+      max-width: 780px;
+    }
+
+    .status-panel {
+      display: grid;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: var(--smps-muted);
+      font-family: var(--font-regular);
+      font-size: 14px;
+    }
+
+    .status-panel strong {
+      color: var(--smps-black);
+      font-family: var(--font-label-bold);
+      font-weight: 700;
+    }
+
+    .search-box-wrapper {
+      background: transparent;
+      color: var(--smps-text);
+      margin-bottom: 18px;
+    }
+
+    .search-elements {
+      background: var(--smps-gray);
+      border: 1px solid var(--smps-border);
+      padding: 16px 0;
+    }
+
+    .search-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-icon {
+      font-size: 20px;
+      color: var(--smps-navy);
+      width: 24px;
+      text-align: center;
+    }
+
+    .search-box {
+      width: 100%;
+    }
+
+    .search-form {
+      display: flex;
+      width: 100%;
+      gap: 10px;
+    }
+
+    .search-field {
+      width: 100%;
+      height: 42px;
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      font-family: var(--font-body);
+      font-weight: 300;
+    }
+
+    .search-submit {
+      font-family: var(--font-regular);
+      height: 42px;
+      padding: 0 22px;
+      background: var(--smps-gold);
+      border: 0;
+      color: var(--smps-black);
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .search-submit:hover {
+      background: var(--smps-black);
+      color: #fff;
+    }
+
+    .event-count {
+      font-family: var(--font-regular);
+      margin: 6px 0 16px;
+      color: var(--smps-muted);
+      font-size: 14px;
+    }
+
+    .event-list {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 22px;
+      border: 1px solid var(--smps-border);
+      border-left: 6px solid var(--smps-blue);
+      padding: 22px 24px 22px 18px;
+      background: #fff;
+    }
+
+    .event h2 {
+      font-family: var(--font-label);
+      font-size: 22px;
+      line-height: 1.2;
+      color: var(--smps-navy);
+      font-weight: 700;
+      margin: 8px 0 12px;
+    }
+
+    .event-meta {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--smps-text);
+      margin-bottom: 12px;
+    }
+
+    .event-meta strong {
+      font-family: var(--font-label-bold);
+      font-weight: 700;
+      color: var(--smps-black);
+    }
+
+    .event-description {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--smps-text);
+      max-width: 900px;
+    }
+
+    .chapter-label {
+      font-family: var(--font-regular);
+      display: inline-block;
+      background: #fff3c7;
+      color: var(--smps-black);
+      padding: 4px 9px;
+      margin: 0 10px 0 0;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .event-date-card {
+      border-top: 4px solid var(--smps-gold);
+      background: var(--smps-gray);
+      min-height: 92px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .event-date-month {
+      font-family: var(--font-label-bold);
+      color: var(--smps-navy);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .event-date-day {
+      font-family: var(--font-headline);
+      color: var(--smps-black);
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1;
+      margin-top: 4px;
+    }
+
+    .event-date-year {
+      font-family: var(--font-regular);
+      color: var(--smps-muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .event-content {
+      min-width: 0;
+    }
+
+    .event-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--smps-border);
+      padding: 22px 0;
+      color: #777;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-logo-link {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0;
+    }
+
+    .footer-logo {
+      display: block;
+      width: 74px;
+      height: auto;
+    }
+
+    @media only screen and (max-width: 700px) {
+      .site-title {
+        font-size: 24px;
+      }
+
+      .header-brand {
+        gap: 14px;
+      }
+
+      .header-logo {
+        width: 118px;
+      }
+
+      .page-title h1 {
+        font-size: 28px;
+      }
+
+      .search-form {
+        flex-direction: column;
+      }
+
+      .search-submit {
+        width: 100%;
+      }
+
+      .header-inner {
+        align-items: center;
+        flex-direction: column;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+      }
+    }
+.event-actions {
+  margin-top: 16px;
+}
+
+.event-button {
+  font-family: var(--font-regular);
+  display: inline-block;
+  background: var(--smps-gold);
+  color: var(--smps-black);
+  padding: 9px 16px;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.event-button:hover,
+.event-button:focus-visible {
+  background: var(--smps-black);
+  color: #fff;
+}
+
+.event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.chapter-site-link,
+.text-link {
+  font-family: var(--font-regular);
+  color: var(--smps-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chapter-site-link:hover,
+.text-link:hover {
+  color: var(--smps-black);
+}
+
+.page-lede {
+  font-size: 1.15em;
+  max-width: 62ch;
+}
+
+.category-label {
+  display: inline-block;
+  font-family: var(--font-label-bold);
+  font-size: 0.8em;
+  padding: 4px 9px;
+  background: var(--smps-navy);
+  color: #fff;
+}
+
+.conference-strip {
+  margin: 8px 0 32px;
+  padding: 22px 0 6px;
+  border-top: 4px solid var(--smps-gold);
+}
+
+.conference-strip h2 {
+  font-family: var(--font-headline);
+  color: var(--smps-navy);
+  margin: 0 0 6px;
+}
+
+.conference-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.conference-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--smps-border);
+  border-top: 4px solid var(--smps-blue);
+  padding: 14px 16px 16px;
+}
+
+.conference-card.is-national {
+  border-top-color: var(--smps-navy);
+}
+
+.conference-card .conf-kind {
+  font-family: var(--font-label);
+  font-size: 0.75em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--smps-muted);
+}
+
+.conference-card h3 {
+  font-family: var(--font-label-bold);
+  color: var(--smps-navy);
+  font-size: 1.05em;
+  margin: 0;
+}
+
+.conference-card .conf-dates {
+  font-family: var(--font-regular);
+  color: var(--smps-text);
+}
+
+.conference-card .conf-tba {
+  color: var(--smps-muted);
+  font-style: italic;
+}
+
+.conference-card .conf-location,
+.conference-card .conf-desc {
+  font-size: 0.92em;
+  color: var(--smps-muted);
+}
+
+.conference-card .conf-status {
+  font-size: 0.85em;
+  font-family: var(--font-label-bold);
+  color: #8a5a00;
+}
+
+.conference-card .conf-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.chapter-directory {
+  margin: 48px 0 24px;
+  padding-top: 28px;
+  border-top: 4px solid var(--smps-gold);
+}
+
+.chapter-directory h2 {
+  font-family: var(--font-headline);
+  color: var(--smps-navy);
+  margin: 0 0 8px;
+}
+
+.directory-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.directory-region {
+  background: #fff;
+  border: 1px solid var(--smps-border);
+  padding: 14px 16px;
+}
+
+.directory-region h3 {
+  font-family: var(--font-label);
+  font-size: 0.95em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--smps-navy);
+  margin: 0 0 10px;
+}
+
+.directory-region ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.directory-region li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--smps-gray);
+}
+
+.directory-region li:first-child {
+  border-top: 0;
+}
+
+.directory-chapter {
+  font-family: var(--font-regular);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: var(--smps-text);
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.directory-chapter:hover,
+.directory-chapter:focus-visible {
+  color: var(--smps-navy);
+  text-decoration: underline;
+}
+
+.directory-chapter[disabled] {
+  cursor: default;
+  text-decoration: none;
+  color: var(--smps-text);
+}
+
+.directory-count {
+  display: block;
+  font-size: 0.82em;
+  color: var(--smps-muted);
+}
+
+.directory-site {
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1px solid var(--smps-border);
+  background: #fff;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 16px;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 6px;
+}
+
+.toolbar button {
+  font-family: var(--font-regular);
+  border: 1px solid var(--smps-border);
+  background: #fff;
+  color: var(--smps-black);
+  cursor: pointer;
+  min-height: 36px;
+  padding: 7px 12px;
+}
+
+.toolbar button:hover,
+.toolbar button.is-active {
+  background: var(--smps-black);
+  border-color: var(--smps-black);
+  color: #fff;
+}
+
+.filter-field {
+  min-width: 0;
+}
+
+.filter-field label {
+  display: block;
+  font-family: var(--font-label-bold);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--smps-black);
+  margin-bottom: 6px;
+}
+
+.filters-grid select {
+  font-family: var(--font-label-bold);
+  width: 100%;
+  height: 38px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  font-weight: 700;
+}
+
+#map {
+  height: 420px;
+  margin: 0 0 28px;
+  border: 1px solid var(--smps-border);
+}
+
+.virtual-label {
+  font-family: var(--font-regular);
+  display: inline-block;
+  background: var(--smps-blue);
+  color: var(--smps-black);
+  padding: 4px 9px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.compact-event {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--smps-border);
+  border-left: 6px solid var(--smps-blue);
+  padding: 14px 16px;
+  background: #fff;
+}
+
+.compact-date {
+  color: var(--smps-black);
+  font-family: var(--font-label-bold);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.compact-title {
+  color: var(--smps-navy);
+  font-family: var(--font-label);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.compact-meta {
+  color: var(--smps-muted);
+  font-family: var(--font-regular);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+@media only screen and (max-width: 900px) {
+  .filters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media only screen and (max-width: 700px) {
+  .event {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .event-date-card {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 8px;
+    width: fit-content;
+    min-height: 0;
+    border-top: 0;
+    border-left: 4px solid var(--smps-gold);
+    padding: 8px 10px;
+    text-align: left;
+  }
+
+  .event-date-day {
+    font-size: 30px;
+    margin-top: 0;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar,
+  .compact-event {
+    align-items: stretch;
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .view-toggle {
+    width: 100%;
+  }
+
+  .view-toggle button,
+  .toolbar button {
+    width: 100%;
+  }
+}
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-brand">
+        <a href="https://smps.org/" class="header-logo-link" aria-label="SMPS home">
+          <img src="smps_primary_logo_rev_rgb.png" alt="SMPS" class="header-logo">
+        </a>
+        <h1 class="site-title">Chapter Events</h1>
+      </div>
+      <a
+        href="mailto:membership@smps.org?subject=SMPS%20Chapter%20Events%20Feedback"
+        class="header-feedback-button"
+      >Send Feedback</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-title">
+      <h1>One SMPS. Events Everywhere.</h1>
+      <p class="page-lede">Your SMPS membership connects you to a network of <strong id="chapter-total">59</strong> chapters across the U.S. and Canada. Find programs where you live, where you work, or wherever you&rsquo;re traveling, then register directly with the host chapter.</p>
+      <p><a href="#chapter-directory" class="text-link">Explore all chapters &darr;</a></p>
+      <p>This list updates daily. If you believe there are missing events or have suggestions/feedback, click &ldquo;Send Feedback&rdquo; at the top of the page.</p>
+      <p> Please note that all events, dates, times, pricing, and registration details are subject to change and are determined at the discretion of the hosting chapter. For the most accurate and up to date information or with any event specific questions, contact the hosting chapter directly.</p>
+    </section>
+
+    <section id="conferences" class="conference-strip" aria-labelledby="conferences-title" hidden>
+      <h2 id="conferences-title">Conferences Across One SMPS</h2>
+      <p>National events from SMPS and regional conferences hosted by chapters across the network. Members from every chapter are welcome. <a class="text-link" href="https://smps.org/regional-conferences/" target="_blank" rel="noopener">Find your regional conference on smps.org &#8599;</a></p>
+      <div id="conference-cards" class="conference-cards"></div>
+    </section>
+
+    <div id="search-container" class="search-box-wrapper">
+      <div class="search-elements">
+        <div class="container">
+          <div class="search-inner">
+            <div class="search-icon">&#128269;</div>
+            <div class="search-box">
+              <form class="search-form" role="search">
+                <input
+                  id="search"
+                  type="search"
+                  title="Search events"
+                  placeholder="Search..."
+                  class="search-field"
+                >
+                <input type="submit" value="Search" class="search-submit">
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="status-panel" class="status-panel">
+      <div><strong>Last updated:</strong> Loading scrape status...</div>
+    </div>
+    <div class="filters-grid">
+      <div class="filter-field">
+        <label for="chapter-filter">Chapter</label>
+        <select id="chapter-filter">
+          <option value="">All Chapters</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="state-filter">State</label>
+        <select id="state-filter">
+          <option value="">All States</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="region-filter">Region</label>
+        <select id="region-filter">
+          <option value="">All Regions</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="month-filter">Month</label>
+        <select id="month-filter">
+          <option value="">All Months</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="year-filter">Year</label>
+        <select id="year-filter">
+          <option value="">All Years</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="category-filter">Event Type</label>
+        <select id="category-filter">
+          <option value="">All Event Types</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="format-filter">Format</label>
+        <select id="format-filter">
+          <option value="">Virtual + In-Person</option>
+          <option value="virtual">Virtual</option>
+          <option value="in-person">In-Person</option>
+        </select>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button id="clear-filters" type="button">Clear Filters</button>
+      <div class="view-toggle" aria-label="View mode">
+        <button id="card-view" type="button" class="is-active">Cards</button>
+        <button id="compact-view" type="button">Compact List</button>
+      </div>
+    </div>
+<div id="map" style="display:none;"></div>
+    <p id="event-count" class="event-count">Loading events...</p>
+    <div id="events" class="event-list"></div>
+
+    <section id="chapter-directory" class="chapter-directory" aria-labelledby="directory-title">
+      <h2 id="directory-title">Explore the SMPS Network</h2>
+      <p>Every chapter is part of one SMPS. Select a chapter to see its upcoming events here, or visit its website to connect with its members, sponsors, and programs.</p>
+      <div id="directory-groups" class="directory-groups"><p>Loading chapters...</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="https://smps.org/" class="footer-logo-link" aria-label="SMPS home">
+        <img src="smps_primaryR_2color.png" alt="SMPS" class="footer-logo">
+      </a>
+      <div>
+        Event information is pulled from public chapter event pages. Always confirm details with the host chapter before registering.
+      </div>
+    </div>
+  </footer>
+
+<script>
+  let allEvents = [];
+  let map;
+  let markersLayer;
+  let viewMode = "card";
+
+  const filters = {
+    search: "",
+    chapter: "",
+    state: "",
+    region: "",
+    category: "",
+    month: "",
+    year: "",
+    format: ""
+  };
+
+  function trackAnalyticsEvent(name, params = {}) {
+    if (typeof gtag !== "function") return;
+
+    gtag("event", name, params);
+  }
+
+  function escapeAttribute(value) {
+    return String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  let chapterDirectory = [];
+
+  function getChapterWebsite(event) {
+    if (event.chapter_website) return event.chapter_website;
+    const entry = chapterDirectory.find(c => c.chapter === event.chapter);
+    return entry ? entry.website : "";
+  }
+
+  function shortChapterName(name) {
+    return String(name || "").replace(/^SMPS\s+/, "") || "chapter";
+  }
+
+  function getUrlHostname(value) {
+    try {
+      return new URL(value).hostname;
+    } catch {
+      return "";
+    }
+  }
+
+  function renderEventButton(event) {
+    if (!event.detail_url) return "";
+    const chapter = event.chapter || "the host chapter";
+    const website = getChapterWebsite(event);
+
+    return `
+      <a
+        class="event-button"
+        href="${escapeAttribute(event.detail_url)}"
+        target="_blank"
+        rel="noopener"
+        aria-label="Register for ${escapeAttribute(event.title)} on the ${escapeAttribute(chapter)} website (opens in a new tab)"
+        data-event-title="${escapeAttribute(event.title)}"
+        data-event-chapter="${escapeAttribute(event.chapter)}"
+        data-event-state="${escapeAttribute(event.state)}"
+        data-event-region="${escapeAttribute(event.region)}"
+        data-event-url="${escapeAttribute(event.detail_url)}"
+      >${event.featured ? "Register" : `Register with ${escapeHtml(shortChapterName(chapter))}`} &#8599;</a>
+      ${website ? `<a
+        class="chapter-site-link"
+        href="${escapeAttribute(website)}"
+        target="_blank"
+        rel="noopener"
+        data-chapter-site="${escapeAttribute(event.chapter)}"
+      >${event.featured || event.category === "Regional Conference" ? "Visit event website" : `Visit ${escapeHtml(chapter)}`}</a>` : ""}
+    `;
+  }
+
+  function getMonthName(dateText) {
+    if (!dateText) return "";
+    return dateText.split(" ")[0];
+  }
+
+  function getYear(dateText) {
+    if (!dateText) return "";
+    const parts = dateText.split(", ");
+    return parts.length > 1 ? parts[1] : "";
+  }
+
+  function getDateParts(dateText) {
+    if (!dateText) {
+      return { month: "TBD", day: "", year: "" };
+    }
+
+    const match = dateText.match(/^([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})$/);
+
+    if (!match) {
+      return { month: dateText, day: "", year: "" };
+    }
+
+    return {
+      month: match[1].slice(0, 3),
+      day: match[2],
+      year: match[3]
+    };
+  }
+
+  function formatLastUpdated(value) {
+    if (!value) return "Not available";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return value;
+    }
+
+    return date.toLocaleString([], {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit"
+    });
+  }
+
+  function renderScrapeStatus(status) {
+    const panel = document.getElementById("status-panel");
+
+    if (!status) {
+      panel.innerHTML = "<div><strong>Last updated:</strong> Not available</div>";
+      return;
+    }
+
+    panel.innerHTML = `
+      <div><strong>Last updated:</strong> ${formatLastUpdated(status.last_updated)}</div>
+    `;
+  }
+
+  const monthOrder = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const filterConfig = {
+    chapter: { id: "chapter-filter", placeholder: "All Chapters" },
+    state: { id: "state-filter", placeholder: "All States" },
+    region: { id: "region-filter", placeholder: "All Regions" },
+    month: { id: "month-filter", placeholder: "All Months" },
+    year: { id: "year-filter", placeholder: "All Years" },
+    format: { id: "format-filter", placeholder: "Virtual + In-Person" },
+    category: { id: "category-filter", placeholder: "All Event Types" }
+  };
+
+  function getFilterValue(event, key) {
+    if (key === "month") return getMonthName(event.date);
+    if (key === "year") return getYear(event.date);
+    if (key === "format") return event.is_virtual ? "virtual" : "in-person";
+    return event[key] || "";
+  }
+
+  function formatOptionLabel(key, value) {
+    if (key === "format") {
+      return value === "virtual" ? "Virtual" : "In-Person";
+    }
+
+    return value;
+  }
+
+  function sortFilterValues(key, values) {
+    if (key === "month") {
+      return values.sort((a, b) => monthOrder.indexOf(a) - monthOrder.indexOf(b));
+    }
+
+    return values.sort();
+  }
+
+  function eventMatchesDropdownFilters(event, excludedKey) {
+    return Object.keys(filterConfig).every(key => {
+      if (key === excludedKey || !filters[key]) return true;
+      return getFilterValue(event, key) === filters[key];
+    });
+  }
+
+  function populateSelect(id, values, placeholder, selectedValue, key) {
+    const select = document.getElementById(id);
+    select.innerHTML = "";
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = placeholder;
+    select.appendChild(defaultOption);
+
+    values.forEach(value => {
+      if (!value) return;
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = formatOptionLabel(key, value);
+      select.appendChild(option);
+    });
+
+    select.value = values.includes(selectedValue) ? selectedValue : "";
+
+    return select.value;
+  }
+
+  function refreshFilterOptions() {
+    Object.entries(filterConfig).forEach(([key, config]) => {
+      const values = sortFilterValues(
+        key,
+        [...new Set(allEvents
+          .filter(event => eventMatchesDropdownFilters(event, key))
+          .map(event => getFilterValue(event, key))
+          .filter(Boolean))]
+      );
+
+      filters[key] = populateSelect(config.id, values, config.placeholder, filters[key], key);
+    });
+  }
+
+  function setupFilters(events) {
+    refreshFilterOptions();
+
+    Object.entries(filterConfig).forEach(([key, config]) => {
+      document.getElementById(config.id).addEventListener("change", event => {
+        filters[key] = event.target.value;
+        trackAnalyticsEvent("filter_used", {
+          filter_type: key,
+          filter_value: event.target.value || "all"
+        });
+        refreshFilterOptions();
+        applyFilters();
+      });
+    });
+  }
+
+  function clearFilters() {
+    Object.keys(filters).forEach(key => {
+      filters[key] = "";
+    });
+
+    const searchInput = document.getElementById("search");
+    if (searchInput) {
+      searchInput.value = "";
+    }
+
+    refreshFilterOptions();
+    applyFilters();
+  }
+
+  function setViewMode(mode) {
+    viewMode = mode;
+    document.getElementById("card-view").classList.toggle("is-active", mode === "card");
+    document.getElementById("compact-view").classList.toggle("is-active", mode === "compact");
+    applyFilters();
+  }
+
+  function setupControls() {
+    document.getElementById("clear-filters").addEventListener("click", clearFilters);
+    document.getElementById("card-view").addEventListener("click", () => setViewMode("card"));
+    document.getElementById("compact-view").addEventListener("click", () => setViewMode("compact"));
+
+    document.getElementById("events").addEventListener("click", event => {
+      const siteLink = event.target.closest(".chapter-site-link");
+      if (siteLink) {
+        trackAnalyticsEvent("chapter_site_click", {
+          chapter: siteLink.dataset.chapterSite || "",
+          source: "event_card"
+        });
+        return;
+      }
+
+      const link = event.target.closest(".event-button");
+      if (!link) return;
+
+      trackAnalyticsEvent("event_link_click", {
+        event_title: link.dataset.eventTitle || "",
+        chapter: link.dataset.eventChapter || "",
+        state: link.dataset.eventState || "",
+        region: link.dataset.eventRegion || "",
+        destination_domain: getUrlHostname(link.dataset.eventUrl),
+        destination_url: link.dataset.eventUrl || ""
+      });
+    });
+  }
+
+  function getFilteredEvents() {
+    const q = filters.search.toLowerCase().trim();
+
+    return allEvents.filter(event => {
+      const matchesSearch = !q || [
+        event.title,
+        event.chapter,
+        event.state,
+        event.region,
+        event.city,
+        event.date,
+        event.time,
+        event.location,
+        event.description
+      ].some(value => (value || "").toLowerCase().includes(q));
+
+      const matchesChapter = !filters.chapter || event.chapter === filters.chapter;
+      const matchesState = !filters.state || event.state === filters.state;
+      const matchesRegion = !filters.region || event.region === filters.region;
+      const matchesMonth = !filters.month || getMonthName(event.date) === filters.month;
+      const matchesYear = !filters.year || getYear(event.date) === filters.year;
+
+      const matchesFormat =
+        !filters.format ||
+        (filters.format === "virtual" && event.is_virtual) ||
+        (filters.format === "in-person" && !event.is_virtual);
+
+      const matchesCategory = !filters.category || (event.category || "Chapter") === filters.category;
+
+      return matchesSearch && matchesChapter && matchesState && matchesRegion && matchesMonth && matchesYear && matchesFormat && matchesCategory;
+    });
+  }
+
+  function renderEvents(events) {
+    const container = document.getElementById("events");
+    const count = document.getElementById("event-count");
+
+    count.textContent = `${events.length} event${events.length === 1 ? "" : "s"} found`;
+
+    if (!events.length) {
+      container.innerHTML = "<p>No events found.</p>";
+      return;
+    }
+
+    if (viewMode === "compact") {
+      container.innerHTML = events.map(event => `
+        <article class="compact-event">
+          <div class="compact-date">${escapeHtml(event.date || "TBD")}</div>
+          <div>
+            <div class="compact-title">${escapeHtml(event.title || "Untitled Event")}</div>
+            <div class="compact-meta">${escapeHtml(event.chapter || "SMPS Chapter")} · ${escapeHtml(event.time || "TBD")} · ${escapeHtml(event.location || "TBD")}</div>
+          </div>
+          <div>
+            ${renderEventButton(event)}
+          </div>
+        </article>
+      `).join("");
+      return;
+    }
+
+    container.innerHTML = events.map(event => {
+      const dateParts = getDateParts(event.date);
+
+      return `
+      <article class="event">
+        <div class="event-date-card">
+          <div class="event-date-month">${dateParts.month}</div>
+          <div class="event-date-day">${dateParts.day}</div>
+          <div class="event-date-year">${dateParts.year}</div>
+        </div>
+        <div class="event-content">
+          <div class="event-tags">
+            <span class="chapter-label">${escapeHtml(event.chapter || "SMPS Chapter")}</span>
+            ${event.category && event.category !== "Chapter" ? `<span class="category-label">${escapeHtml(event.category)}</span>` : ""}
+            <span class="virtual-label">${event.is_virtual ? "Virtual" : "In-Person"}</span>
+          </div>
+          <h2>${escapeHtml(event.title || "Untitled Event")}</h2>
+          <div class="event-meta">
+            <strong>Date:</strong> ${escapeHtml(event.date || "TBD")}<br>
+            <strong>Time:</strong> ${escapeHtml(event.time || "TBD")}<br>
+            <strong>Location:</strong> ${escapeHtml(event.location || "TBD")}<br>
+            <strong>State/Region:</strong> ${escapeHtml(event.state || "N/A")} / ${escapeHtml(event.region || "N/A")}
+          </div>
+          <div class="event-description">${escapeHtml(event.description || "")}</div>
+          <div class="event-actions">
+            ${renderEventButton(event)}
+          </div>
+        </div>
+      </article>
+    `;
+    }).join("");
+  }
+
+  function initMap() {
+    if (typeof L === "undefined") return;   // map is optional; never let it break the event list
+    map = L.map("map").setView([39.5, -95.7], 4);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(map);
+
+    markersLayer = L.layerGroup().addTo(map);
+  }
+
+  function updateMap(events) {
+    if (!markersLayer) return;
+    markersLayer.clearLayers();
+
+    const chapterMap = new Map();
+
+    events.forEach(event => {
+      if (!event.latitude || !event.longitude) return;
+
+      const key = event.chapter;
+
+      if (!chapterMap.has(key)) {
+        chapterMap.set(key, {
+          chapter: event.chapter,
+          city: event.city,
+          state: event.state,
+          region: event.region,
+          latitude: event.latitude,
+          longitude: event.longitude,
+          count: 0
+        });
+      }
+
+      chapterMap.get(key).count += 1;
+    });
+
+    const markers = [];
+
+    chapterMap.forEach(chapter => {
+      const marker = L.marker([chapter.latitude, chapter.longitude])
+        .bindPopup(`
+          <strong>${chapter.chapter}</strong><br>
+          ${chapter.city || ""}, ${chapter.state || ""}<br>
+          ${chapter.region || ""}<br>
+          ${chapter.count} event${chapter.count === 1 ? "" : "s"}
+        `);
+
+      marker.addTo(markersLayer);
+      markers.push(marker);
+    });
+
+    if (markers.length) {
+      const group = L.featureGroup(markers);
+      map.fitBounds(group.getBounds().pad(0.25));
+    }
+  }
+
+  function renderDirectory() {
+    const container = document.getElementById("directory-groups");
+    if (!chapterDirectory.length) {
+      container.innerHTML = "<p>Chapter list unavailable.</p>";
+      return;
+    }
+
+    document.getElementById("chapter-total").textContent = chapterDirectory.length;
+
+    const counts = {};
+    allEvents.forEach(e => { counts[e.chapter] = (counts[e.chapter] || 0) + 1; });
+
+    const regions = {};
+    chapterDirectory.forEach(c => {
+      (regions[c.region || "Other"] = regions[c.region || "Other"] || []).push(c);
+    });
+
+    container.innerHTML = Object.keys(regions).sort().map(region => `
+      <div class="directory-region">
+        <h3>${escapeHtml(region)}</h3>
+        <ul>
+          ${regions[region].sort((a, b) => a.chapter.localeCompare(b.chapter)).map(c => {
+            const n = counts[c.chapter] || 0;
+            return `
+            <li>
+              <div>
+                <button type="button" class="directory-chapter" data-chapter="${escapeAttribute(c.chapter)}" ${n ? "" : "disabled"}>${escapeHtml(c.chapter)}</button>
+                <span class="directory-count">${n ? `${n} upcoming event${n === 1 ? "" : "s"}` : "No events listed yet"}</span>
+              </div>
+              ${c.website ? `<a class="chapter-site-link directory-site" href="${escapeAttribute(c.website)}" target="_blank" rel="noopener" data-chapter-site="${escapeAttribute(c.chapter)}" aria-label="${escapeAttribute(c.chapter)} website (opens in a new tab)">Website &#8599;</a>` : ""}
+            </li>`;
+          }).join("")}
+        </ul>
+      </div>
+    `).join("");
+  }
+
+  function renderConferences(cards) {
+    const section = document.getElementById("conferences");
+    if (!Array.isArray(cards) || !cards.length) return;
+    document.getElementById("conference-cards").innerHTML = cards.map(c => {
+      const national = c.category === "SMPS National";
+      const kind = national ? "SMPS National" : `Regional Conference${c.region ? " \u00b7 " + c.region : ""}`;
+      return `
+      <article class="conference-card ${national ? "is-national" : ""}">
+        <div class="conf-kind">${escapeHtml(kind)}</div>
+        <h3>${escapeHtml(c.title)}</h3>
+        <div class="conf-dates ${c.sort_date ? "" : "conf-tba"}">${escapeHtml(c.dates)}</div>
+        ${c.location ? `<div class="conf-location">${escapeHtml(c.location)}</div>` : ""}
+        ${c.status ? `<div class="conf-status">${escapeHtml(c.status)}</div>` : ""}
+        ${c.description ? `<div class="conf-desc">${escapeHtml(c.description)}</div>` : ""}
+        <div class="conf-actions">
+          ${c.register_url ? `<a class="event-button" href="${escapeAttribute(c.register_url)}" target="_blank" rel="noopener"
+              data-event-title="${escapeAttribute(c.title)}" data-event-chapter="${escapeAttribute(c.organizer)}"
+              data-event-region="${escapeAttribute(c.region)}" data-event-url="${escapeAttribute(c.register_url)}">Register &#8599;</a>` : ""}
+          <a class="chapter-site-link" href="${escapeAttribute(c.url)}" target="_blank" rel="noopener"
+             data-chapter-site="${escapeAttribute(c.title)}">${c.register_url ? (c.category === "Regional Conference" ? "Conference website" : "Event website") : (c.category === "Regional Conference" ? "Visit conference website &#8599;" : "Learn more &#8599;")}</a>
+        </div>
+      </article>`;
+    }).join("");
+    section.hidden = false;
+    section.addEventListener("click", event => {
+      const reg = event.target.closest(".event-button");
+      const site = event.target.closest(".chapter-site-link");
+      if (reg) trackAnalyticsEvent("event_link_click", { event_title: reg.dataset.eventTitle || "", chapter: reg.dataset.eventChapter || "", source: "conference_strip", destination_url: reg.dataset.eventUrl || "" });
+      else if (site) trackAnalyticsEvent("chapter_site_click", { chapter: site.dataset.chapterSite || "", source: "conference_strip" });
+    });
+  }
+
+  function setupDirectory() {
+    document.getElementById("directory-groups").addEventListener("click", event => {
+      const site = event.target.closest(".chapter-site-link");
+      if (site) {
+        trackAnalyticsEvent("chapter_site_click", { chapter: site.dataset.chapterSite || "", source: "directory" });
+        return;
+      }
+      const button = event.target.closest(".directory-chapter");
+      if (!button || button.disabled) return;
+      Object.keys(filters).forEach(key => { filters[key] = ""; });
+      document.getElementById("search").value = "";
+      filters.chapter = button.dataset.chapter;
+      trackAnalyticsEvent("directory_chapter_selected", { chapter: filters.chapter });
+      refreshFilterOptions();
+      applyFilters();
+      document.getElementById("event-count").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function applyFilters() {
+    const filtered = getFilteredEvents();
+    renderEvents(filtered);
+    updateMap(filtered);
+  }
+
+  const directoryRequest = fetch("chapters.json?v=" + Date.now())
+    .then(response => response.json())
+    .catch(() => []);
+
+  fetch("featured.json?v=" + Date.now())
+    .then(response => response.json())
+    .then(renderConferences)
+    .catch(() => {});
+
+  Promise.all([fetch("events.json?v=" + Date.now()).then(response => response.json()), directoryRequest])
+    .then(([events, directory]) => {
+      allEvents = events;
+      chapterDirectory = Array.isArray(directory) ? directory : [];
+      renderDirectory();
+      setupDirectory();
+      initMap();
+      setupFilters(allEvents);
+      setupControls();
+      applyFilters();
+
+      const searchInput = document.getElementById("search");
+      const form = document.querySelector(".search-form");
+
+      searchInput.addEventListener("input", event => {
+        filters.search = event.target.value;
+        applyFilters();
+      });
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        filters.search = searchInput.value;
+        trackAnalyticsEvent("search_used", {
+          search_length: filters.search.trim().length
+        });
+        applyFilters();
+      });
+    });
+
+  fetch("scrape-status.json?v=" + Date.now())
+    .then(response => response.json())
+    .then(status => {
+      renderScrapeStatus(status);
+    })
+    .catch(() => {
+      renderScrapeStatus(null);
+    });
+</script>
+</body>
+</html>
