@@ -1,0 +1,66 @@
+name: Update chapter events
+
+on:
+  schedule:
+    # 10:17 UTC daily = 4:17 AM Central / 5:17 AM Eastern (off the hour to avoid GitHub's busy :00 slot)
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+    inputs:
+      chapter:
+        description: "Optional: refresh only one chapter (exact name, e.g. SMPS Austin)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-events
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Read chapter feeds
+        env:
+          SCRAPE_ONLY_CHAPTER: ${{ github.event.inputs.chapter }}
+        run: python -u scrape_events.py
+
+      - name: Save updated events
+        run: |
+          git config user.name "smps-events-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/events.json docs/scrape-status.json docs/chapters.json docs/featured.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Update chapter events $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      # Fails the run (GitHub emails the repo admins) if more than 10 chapters couldn't be read.
+      # The site still updates first, keeping saved events for those chapters.
+      - name: Check chapter health
+        run: |
+          python - <<'PY'
+          import json, sys
+          s = json.load(open("docs/scrape-status.json"))
+          bad = [c for c in s["chapters"] if c["status"] != "success"]
+          for c in bad:
+              print(f"::warning::{c['chapter']}: {c['status']} - {c['message']}")
+          if len(bad) > 10:
+              print(f"::error::{len(bad)} of {len(s['chapters'])} chapters could not be read today.")
+              sys.exit(1)
+          PY
